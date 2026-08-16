@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Jobs and Professions — Anagrama (Instrucciones en español)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #171313;
+    --red:        #F1414D;
+    --red-deep:   #D22A36;
+    --pink:       #F8B3B8;
+    --pink-soft:  #FDE6E8;
+    --white:      #FFFFFF;
+    --gray:       #8B7F81;
+    --green:      #2FAE63;
+    --gold:       #E8A33D;
+    --r-lg: 26px;
+    --r-md: 16px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  html,body{ height:100%; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--white);
+    color:var(--ink);
+    min-height:100vh;
+    padding:36px 18px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  .bg-blob{ position:fixed; border-radius:50%; filter:blur(60px); z-index:0; opacity:0.7; }
+  .bg-blob.b1{ width:360px; height:360px; background:var(--pink-soft); top:-140px; right:-120px; }
+  .bg-blob.b2{ width:320px; height:320px; background:var(--pink-soft); bottom:-140px; left:-120px; }
+
+  .stage{ max-width:620px; margin:0 auto; position:relative; z-index:1; }
+
+  .header-row{ display:flex; align-items:center; gap:10px; margin-bottom:26px; }
+  .m1-badge{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--red); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:16px;
+    box-shadow:0 6px 12px -4px rgba(241,65,77,0.55);
+  }
+  .m1-label{ font-family:'Poppins',sans-serif; font-weight:800; font-size:16px; color:var(--ink); }
+  .m1-label span{ color:var(--red); }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; animation:fadeUp .45s ease both; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:translateY(0); } }
+
+  /* ---------- WELCOME ---------- */
+  .welcome{ text-align:center; padding:36px 18px 10px; }
+  .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--ink); color:var(--white);
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:9px 18px; border-radius:999px; margin-bottom:26px;
+  }
+  h1.title{
+    position:relative; display:inline-block;
+    font-family:'Poppins',sans-serif; font-weight:900;
+    font-size:clamp(28px,7.5vw,50px);
+    text-transform:uppercase; color:var(--ink);
+    letter-spacing:-0.01em; line-height:1.05; margin-bottom:22px;
+  }
+  h1.title::after{
+    content:""; position:absolute; left:2%; right:2%; bottom:-8px;
+    height:15px; background:var(--red); border-radius:8px;
+  }
+  p.lead{ font-size:17px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  p.sub-lead{ font-size:14px; color:var(--gray); margin-bottom:30px; }
+
+  .preview-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:32px; }
+  .chip-preview{
+    position:relative;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:14px;
+    background:var(--white); color:var(--ink);
+    border:2.5px solid var(--red); border-radius:14px; padding:12px 18px;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+  .chip-preview::before{
+    content:""; position:absolute; left:18px; bottom:-9px;
+    border-left:8px solid transparent; border-right:8px solid transparent; border-top:8px solid var(--red);
+  }
+  .chip-preview::after{
+    content:""; position:absolute; left:20px; bottom:-6px;
+    border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid var(--white);
+  }
+
+  .info-box{
+    text-align:left; background:var(--pink-soft); border:2.5px dashed var(--pink);
+    border-radius:var(--r-md); padding:18px 20px; margin:0 0 34px;
+    font-size:13.5px; color:var(--ink); line-height:1.55;
+  }
+  .info-box strong{ color:var(--red-deep); }
+  .info-box ol{ margin:10px 0 0 18px; padding:0; }
+  .info-box li{ margin-bottom:4px; }
+  .info-note{ font-size:12.5px; color:var(--gray); font-style:italic; margin-top:12px; }
+
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:15px;
+    border-radius:999px; padding:17px 32px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    border:none;
+  }
+  .btn:focus-visible{ outline:3px solid var(--pink); outline-offset:3px; }
+  .btn-primary{
+    background:var(--red); color:var(--white);
+    border:3px solid var(--ink); box-shadow:4px 5px 0 var(--ink);
+    width:100%; max-width:340px;
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--ink); }
+  .btn-primary:active{ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-primary:disabled{ background:var(--pink); border-color:var(--pink); box-shadow:none; cursor:not-allowed; transform:none; }
+
+  /* ---------- GAME TOP BAR ---------- */
+  .game-top{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:20px; flex-wrap:wrap;
+  }
+  .q-count{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12.5px;
+    letter-spacing:0.04em; color:var(--gray); text-transform:uppercase;
+  }
+  .score-badge{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:13px;
+    color:var(--red); background:var(--white);
+    border:2.5px solid var(--red); padding:8px 16px; border-radius:999px; white-space:nowrap;
+  }
+
+  /* ---------- ACTIVITY CARD ---------- */
+  .card{
+    background:var(--white); border:3px solid var(--ink); border-radius:var(--r-lg);
+    box-shadow:9px 10px 0 var(--red); padding:32px 30px; margin-bottom:20px;
+  }
+  .card-label{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:14px;
+    letter-spacing:0.04em; text-transform:uppercase; color:var(--red); margin-bottom:8px;
+  }
+  .card-sub{ font-size:14px; color:var(--gray); margin-bottom:22px; }
+
+  .photo-frame{
+    position:relative; background:var(--pink-soft); border:2.5px solid var(--ink);
+    border-radius:var(--r-md); overflow:hidden; aspect-ratio:1/1; max-width:220px;
+    margin:0 auto 20px; box-shadow:5px 6px 0 var(--pink);
+  }
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-frame .img-loading{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:var(--gray); font-size:13px; font-weight:600; text-align:center; padding:8px;
+  }
+
+  .listen-row{ display:flex; justify-content:center; margin-bottom:26px; }
+  .btn-listen{
+    background:var(--ink); color:var(--white); border:none; border-radius:999px;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:13.5px;
+    padding:12px 22px; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    box-shadow:3px 4px 0 var(--pink); transition:transform .15s ease;
+  }
+  .btn-listen:hover{ transform:translate(-2px,-2px); }
+  .btn-listen:active{ transform:translate(1px,2px); }
+  .btn-listen svg{ width:16px; height:16px; }
+  .btn-listen.speaking{ animation:speakPulse .7s ease-in-out infinite; }
+  @keyframes speakPulse{ 0%,100%{ opacity:1;} 50%{ opacity:.6;} }
+
+  /* ---------- ANAGRAM WORD GROUPS ---------- */
+  .word-groups{ display:flex; flex-direction:column; gap:22px; margin-bottom:6px; }
+  .word-groups.incorrect{ animation:shake .4s ease; }
+  @keyframes shake{
+    10%,90%{ transform:translateX(-2px); }
+    20%,80%{ transform:translateX(4px); }
+    30%,50%,70%{ transform:translateX(-7px); }
+    40%,60%{ transform:translateX(7px); }
+  }
+  .word-group{ }
+  .slots-row{ display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin-bottom:12px; }
+  .slot{ width:38px; height:48px; }
+  .slot-placeholder{
+    width:100%; height:100%; border-radius:8px;
+    background:var(--white); border:2.5px dashed var(--pink);
+    border-bottom:4px solid var(--red);
+  }
+  .slot-tile{
+    width:100%; height:100%; border-radius:10px;
+    background:var(--red); color:var(--white); border:2.5px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:19px;
+    cursor:pointer; box-shadow:2px 3px 0 var(--ink);
+    transition:transform .12s ease;
+  }
+  .slot-tile:hover{ transform:translateY(-2px); }
+  .word-groups.correct .slot-tile{ background:var(--green); }
+  .word-groups.incorrect .slot-tile{ background:var(--red-deep); }
+  .tiles-row{ display:flex; gap:7px; justify-content:center; flex-wrap:wrap; min-height:50px; }
+  .tile-btn{
+    width:38px; height:48px; border-radius:10px;
+    background:var(--white); color:var(--ink); border:2.5px solid var(--ink);
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:19px;
+    cursor:pointer; box-shadow:2px 3px 0 var(--pink);
+    transition:transform .12s ease;
+  }
+  .tile-btn:hover{ transform:translateY(-2px); }
+  .tile-btn:active{ transform:translateY(1px); }
+
+  .btn-check{
+    background:var(--red); color:var(--white);
+    border:3px solid var(--ink); border-radius:999px;
+    font-family:'Inter',sans-serif; font-weight:800; font-size:15px;
+    padding:15px 32px; cursor:pointer; width:100%;
+    box-shadow:4px 5px 0 var(--ink); margin-top:20px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-check:hover:not(:disabled){ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--ink); }
+  .btn-check:active:not(:disabled){ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-check:disabled{ background:var(--pink); border-color:var(--pink); box-shadow:none; cursor:not-allowed; }
+
+  .feedback-toast{
+    display:none; align-items:center; gap:10px;
+    font-family:'Inter',sans-serif; font-weight:800; font-size:14px;
+    padding:13px 18px; border-radius:var(--r-md); margin:18px 0 0; border:2.5px solid var(--ink);
+  }
+  .feedback-toast.show{ display:flex; animation:popIn .3s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes popIn{ from{ opacity:0; transform:scale(.94) translateY(-6px);} to{ opacity:1; transform:scale(1) translateY(0);} }
+  .feedback-toast.correct{ background:var(--red); color:var(--white); box-shadow:3px 4px 0 var(--ink); }
+  .feedback-toast.incorrect{ background:var(--white); color:var(--red); box-shadow:3px 4px 0 var(--pink); border-color:var(--red); }
+  .feedback-toast svg{ width:18px; height:18px; flex-shrink:0; }
+
+  .action-row{ display:flex; gap:14px; margin-top:22px; }
+  .action-row .btn{ flex:1; }
+
+  /* ---------- FINAL ---------- */
+  .final-card{ text-align:center; padding:44px 30px 38px; }
+  .trophy-wrap{
+    width:84px; height:84px; margin:0 auto 20px; background:var(--red); border-radius:22px;
+    border:3px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    box-shadow:4px 5px 0 var(--pink); transform:rotate(-4deg);
+    animation:trophyPop .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes trophyPop{ 0%{ transform:scale(0) rotate(-24deg);} 100%{ transform:scale(1) rotate(-4deg);} }
+  .trophy-wrap svg{ width:40px; height:40px; }
+  h2.final-title{ font-family:'Poppins',sans-serif; font-weight:900; text-transform:uppercase; font-size:24px; margin-bottom:6px; }
+  p.final-sub{ color:var(--gray); font-size:14px; margin-bottom:22px; }
+  .level-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:15px;
+    background:var(--pink-soft); color:var(--red-deep); border:2.5px solid var(--pink);
+    padding:10px 20px; border-radius:999px; margin-bottom:24px;
+  }
+  .final-stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 26px; }
+  .final-stat{ background:var(--pink-soft); border:2px solid var(--pink); border-radius:var(--r-md); padding:14px 10px; text-align:center; }
+  .final-stat-value{ font-family:'Poppins',sans-serif; font-weight:900; font-size:24px; color:var(--red); }
+  .final-stat-label{ font-family:'Inter',sans-serif; font-weight:700; font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--gray); margin-top:2px; }
+  .final-btn-row{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .final-btn-row .btn{ width:100%; max-width:340px; }
+
+  @media (max-width:480px){
+    .card{ padding:22px 16px; }
+    .final-card{ padding:36px 18px 30px; }
+    .welcome{ padding:26px 6px 6px; }
+    .slot, .tile-btn{ width:32px; height:42px; }
+    .slot-tile{ font-size:16px; }
+    .tile-btn{ font-size:16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blob b1" aria-hidden="true"></div>
+<div class="bg-blob b2" aria-hidden="true"></div>
+
+<audio id="tts-audio" preload="none" style="display:none;"></audio>
+
+<div class="stage">
+
+  <div class="header-row">
+    <div class="m1-badge">M1</div>
+    <div class="m1-label">MODULE <span>1</span></div>
+  </div>
+
+  <!-- ============ WELCOME SCREEN ============ -->
+  <section class="screen active" id="screen-welcome">
+    <div class="welcome">
+      <div class="eyebrow-pill">✦ Anagrama de profesiones</div>
+      <h1 class="title">Jobs & Professions</h1>
+      <p class="lead">Escucha la profesión y ordena las letras.</p>
+      <p class="sub-lead">Forma la palabra correcta en inglés tocando los bloques.</p>
+
+      <div class="preview-row" aria-hidden="true">
+        <div class="chip-preview">🔊 ESCUCHAR</div>
+        <div class="chip-preview">🔤 ORDENAR</div>
+        <div class="chip-preview">✅ COMPROBAR</div>
+      </div>
+
+      <div class="info-box">
+        <strong>Instrucciones:</strong>
+        <ol>
+          <li>Observa la fotografía real de la profesión.</li>
+          <li>Toca el ícono 🔊 para escuchar cómo se pronuncia la palabra en inglés.</li>
+          <li>Toca los bloques de letras en el orden correcto para formar la palabra.</li>
+          <li>Si la profesión tiene dos palabras (como <strong>"bus driver"</strong>), ordena cada palabra por separado.</li>
+          <li>Si te equivocas, toca un bloque ya colocado para devolverlo, o espera y las letras se volverán a mezclar.</li>
+          <li>Toca <strong>"COMPROBAR"</strong> para verificar tu respuesta. Completa las <strong>5 profesiones</strong> para terminar.</li>
+        </ol>
+        <div class="info-note">Los audios usan una voz natural en inglés americano, femenina o masculina según la persona de la fotografía.</div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start">
+        EMPEZAR
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITY SCREEN ============ -->
+  <section class="screen" id="screen-activity">
+    <div class="game-top">
+      <div class="q-count" id="q-count">PALABRA 1 DE 5</div>
+      <div class="score-badge">PERFECTAS: <span id="score-value">0</span>/5</div>
+    </div>
+
+    <div class="card" id="question-card">
+      <div class="card-label">Ordena las letras</div>
+      <div class="card-sub" id="card-sub">Escucha la palabra y forma la profesión correcta.</div>
+
+      <div class="photo-frame" id="photo-frame">
+        <div class="img-loading" id="img-loading">Cargando imagen…</div>
+        <img id="question-img" alt="" />
+      </div>
+
+      <div class="listen-row">
+        <button class="btn-listen" id="btn-listen" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <span id="listen-label">ESCUCHAR PALABRA</span>
+        </button>
+      </div>
+
+      <div class="word-groups" id="word-groups"></div>
+
+      <button class="btn-check" id="btn-check" type="button" disabled>COMPROBAR</button>
+
+      <div class="feedback-toast" id="feedback-toast"></div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="btn-next" style="display:none;">SIGUIENTE
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCREEN ============ -->
+  <section class="screen" id="screen-final">
+    <div class="card final-card">
+      <div class="trophy-wrap">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0V4z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 5H4a1 1 0 00-1 1v1a4 4 0 004 4M17 5h3a1 1 0 011 1v1a4 4 0 01-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="final-title">¡Completaste el anagrama!</h2>
+      <p class="final-sub">Ordenaste las 5 profesiones.</p>
+
+      <div class="level-badge" id="level-badge">🌱 Principiante</div>
+
+      <div class="final-stats-grid">
+        <div class="final-stat">
+          <div class="final-stat-value" id="final-perfect">0/5</div>
+          <div class="final-stat-label">Palabras perfectas</div>
+        </div>
+        <div class="final-stat">
+          <div class="final-stat-value" id="final-attempts">0</div>
+          <div class="final-stat-label">Intentos totales</div>
+        </div>
+      </div>
+
+      <div class="final-btn-row">
+        <button class="btn btn-primary" id="btn-retry">JUGAR DE NUEVO</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+
+  /* ---- 5 professions from the Liveworksheets "JOBS AND PROFESSIONS" listening worksheet
+     (liveworksheets.com/worksheet/en/english-second-language-esl/366322), "Listen and choose
+     the correct option" format. Confirmed correct answers from screenshots, in order:
+     Q1 doctor, Q2 vet, Q3 chef, Q4 bus driver, Q5 police officer. Each photo verified as a
+     real Pexels photograph. Multi-word answers (bus driver / police officer) are scrambled
+     and solved one word at a time so the compound-word structure stays legible. ---- */
+  const ROUNDS = [
+    { id:'doctor',   profession:'Doctor',          gender:'f', img:'https://images.pexels.com/photos/6749765/pexels-photo-6749765.jpeg?auto=compress&cs=tinysrgb&w=600',  words:['DOCTOR'] },
+    { id:'vet',      profession:'Vet',              gender:'m', img:'https://images.pexels.com/photos/7468978/pexels-photo-7468978.jpeg?auto=compress&cs=tinysrgb&w=600',  words:['VET'] },
+    { id:'chef',     profession:'Chef',             gender:'m', img:'https://images.pexels.com/photos/4253302/pexels-photo-4253302.jpeg?auto=compress&cs=tinysrgb&w=600',  words:['CHEF'] },
+    { id:'busdriver',profession:'Bus Driver',       gender:'m', img:'https://images.pexels.com/photos/15838425/pexels-photo-15838425.jpeg?auto=compress&cs=tinysrgb&w=600',words:['BUS','DRIVER'] },
+    { id:'police',   profession:'Police Officer',   gender:'f', img:'https://images.pexels.com/photos/7714739/pexels-photo-7714739.jpeg?auto=compress&cs=tinysrgb&w=600',  words:['POLICE','OFFICER'] }
+  ];
+
+  let currentRoundIndex = 0;
+  let pools = [];        // per word: array of {id, letter, used}
+  let slotsState = [];   // per word: array of tileId|null
+  let roundAttempts = 0;
+  let totalAttempts = 0;
+  let perfectCount = 0;
+
+  const screens = {
+    welcome: document.getElementById('screen-welcome'),
+    activity: document.getElementById('screen-activity'),
+    final: document.getElementById('screen-final')
+  };
+
+  const qCount = document.getElementById('q-count');
+  const scoreValue = document.getElementById('score-value');
+  const imgLoading = document.getElementById('img-loading');
+  const questionImg = document.getElementById('question-img');
+  const wordGroupsEl = document.getElementById('word-groups');
+  const feedbackToast = document.getElementById('feedback-toast');
+  const btnListen = document.getElementById('btn-listen');
+  const listenLabel = document.getElementById('listen-label');
+  const btnCheck = document.getElementById('btn-check');
+  const btnNext = document.getElementById('btn-next');
+  const btnStart = document.getElementById('btn-start');
+  const btnRetry = document.getElementById('btn-retry');
+
+  /* ---------------- Natural human-voice pronunciation (StreamElements neural voice, gender-matched) ---------------- */
+  const ttsAudio = document.getElementById('tts-audio');
+  let neuralOk = true;
+
+  let bestVoiceF = null, bestVoiceM = null;
+  function pickBestVoice(gender){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if(!voices.length) return null;
+    const usVoices = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+    const femaleNames = [/Google US English/i, /Samantha/i, /Natural/i, /Aria/i, /Jenny/i, /Microsoft.*Online.*English/i, /Zira/i];
+    const maleNames = [/Matthew/i, /Daniel/i, /Alex/i, /Fred/i, /David/i, /Tom/i, /Justin/i, /Guy/i, /Mark/i];
+    const names = gender === 'm' ? maleNames : femaleNames;
+    for(const rx of names){
+      const v = usVoices.find(v => rx.test(v.name));
+      if(v) return v;
+    }
+    if(usVoices.length) return usVoices[0];
+    const anyEn = voices.find(v => v.lang && v.lang.startsWith('en'));
+    return anyEn || voices[0];
+  }
+  if('speechSynthesis' in window){
+    bestVoiceF = pickBestVoice('f');
+    bestVoiceM = pickBestVoice('m');
+    window.speechSynthesis.onvoiceschanged = function(){
+      bestVoiceF = pickBestVoice('f');
+      bestVoiceM = pickBestVoice('m');
+    };
+  }
+
+  function fallbackSpeak(text, gender, onEnd){
+    if(!('speechSynthesis' in window)){ if(onEnd) onEnd(); return; }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    const v = gender === 'm' ? bestVoiceM : bestVoiceF;
+    if(v) utter.voice = v;
+    utter.rate = 0.85;
+    utter.pitch = gender === 'm' ? 0.92 : 1.05;
+    utter.volume = 1;
+    utter.onend = function(){ if(onEnd) onEnd(); };
+    utter.onerror = function(){ if(onEnd) onEnd(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speakText(text, gender, onEnd, btnEl){
+    let finished = false;
+    const finish = function(){
+      if(finished) return;
+      finished = true;
+      if(btnEl) btnEl.classList.remove('speaking');
+      if(onEnd) onEnd();
+    };
+    if(!neuralOk){ fallbackSpeak(text, gender, finish); return; }
+
+    const voiceName = gender === 'm' ? 'Matthew' : 'Joanna';
+    const url = 'https://api.streamelements.com/kappa/v2/speech?voice=' + voiceName + '&text=' + encodeURIComponent(text);
+
+    let settled = false;
+    const safety = setTimeout(function(){
+      if(!settled){ settled = true; neuralOk = false; try{ ttsAudio.pause(); }catch(e){} fallbackSpeak(text, gender, finish); }
+    }, 3500);
+
+    ttsAudio.onended = function(){ if(settled) return; settled = true; clearTimeout(safety); finish(); };
+    ttsAudio.onerror = function(){ if(settled) return; settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, gender, finish); };
+
+    try{
+      ttsAudio.src = url;
+      const p = ttsAudio.play();
+      if(p && p.catch){
+        p.catch(function(){ if(settled) return; settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, gender, finish); });
+      }
+    }catch(e){
+      if(!settled){ settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, gender, finish); }
+    }
+  }
+
+  function speakCurrentRound(btnEl){
+    const round = ROUNDS[currentRoundIndex];
+    const phrase = round.words.join(' ').toLowerCase();
+    if(btnEl){ btnEl.classList.add('speaking'); listenLabel.textContent = 'REPRODUCIENDO…'; }
+    speakText(phrase, round.gender, function(){
+      listenLabel.textContent = 'ESCUCHAR PALABRA';
+    }, btnEl);
+  }
+
+  btnListen.addEventListener('click', function(){ speakCurrentRound(btnListen); });
+
+  /* ---------------- Helpers ---------------- */
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+
+  function buildScrambled(word){
+    const letters = word.split('');
+    let shuffled;
+    let tries = 0;
+    do{
+      shuffled = shuffle(letters);
+      tries++;
+    } while(letters.length > 1 && shuffled.join('') === word && tries < 12);
+    return shuffled.map((letter, idx) => ({
+      id: word + '-' + idx + '-' + Math.random().toString(36).slice(2),
+      letter: letter,
+      used: false
+    }));
+  }
+
+  /* ---------------- Rendering ---------------- */
+  function renderGroups(){
+    wordGroupsEl.innerHTML = '';
+    wordGroupsEl.classList.remove('correct', 'incorrect');
+    const round = ROUNDS[currentRoundIndex];
+
+    round.words.forEach((word, wIdx) => {
+      const groupDiv = document.createElement('div');
+      groupDiv.className = 'word-group';
+
+      const slotsRow = document.createElement('div');
+      slotsRow.className = 'slots-row';
+      slotsState[wIdx].forEach((tileId, sIdx) => {
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        if(tileId){
+          const tile = pools[wIdx].find(t => t.id === tileId);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slot-tile';
+          btn.textContent = tile.letter;
+          btn.setAttribute('aria-label', 'Quitar letra ' + tile.letter);
+          btn.addEventListener('click', function(){
+            slotsState[wIdx][sIdx] = null;
+            tile.used = false;
+            renderGroups();
+            updateCheckButtonState();
+          });
+          slot.appendChild(btn);
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'slot-placeholder';
+          slot.appendChild(ph);
+        }
+        slotsRow.appendChild(slot);
+      });
+
+      const tilesRow = document.createElement('div');
+      tilesRow.className = 'tiles-row';
+      pools[wIdx].forEach(tile => {
+        if(tile.used) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile-btn';
+        btn.textContent = tile.letter;
+        btn.setAttribute('aria-label', 'Colocar letra ' + tile.letter);
+        btn.addEventListener('click', function(){
+          const emptyIdx = slotsState[wIdx].indexOf(null);
+          if(emptyIdx === -1) return;
+          slotsState[wIdx][emptyIdx] = tile.id;
+          tile.used = true;
+          renderGroups();
+          updateCheckButtonState();
+        });
+        tilesRow.appendChild(btn);
+      });
+
+      groupDiv.appendChild(slotsRow);
+      groupDiv.appendChild(tilesRow);
+      wordGroupsEl.appendChild(groupDiv);
+    });
+  }
+
+  function updateCheckButtonState(){
+    const allFilled = slotsState.every(arr => arr.every(v => v !== null));
+    btnCheck.disabled = !allFilled;
+  }
+
+  function showFeedback(mode, text){
+    feedbackToast.className = 'feedback-toast show ' + (mode === 'correct' ? 'correct' : 'incorrect');
+    const icon = mode === 'correct'
+      ? '<svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 16.5h.01M12 3l9 16H3L12 3z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    feedbackToast.innerHTML = icon + text;
+  }
+
+  function startRound(idx){
+    currentRoundIndex = idx;
+    const round = ROUNDS[idx];
+    roundAttempts = 0;
+
+    pools = round.words.map(w => buildScrambled(w));
+    slotsState = round.words.map(w => new Array(w.length).fill(null));
+
+    qCount.textContent = `PALABRA ${idx + 1} DE ${ROUNDS.length}`;
+    feedbackToast.className = 'feedback-toast';
+    feedbackToast.innerHTML = '';
+    btnNext.style.display = 'none';
+    btnCheck.style.display = 'inline-flex';
+    btnCheck.disabled = true;
+
+    imgLoading.style.display = 'flex';
+    imgLoading.textContent = 'Cargando imagen…';
+    questionImg.style.opacity = '0';
+    questionImg.alt = `Fotografía real de un(a) ${round.profession.toLowerCase()}.`;
+    questionImg.src = round.img;
+    questionImg.onload = function(){ imgLoading.style.display = 'none'; questionImg.style.opacity = '1'; };
+    questionImg.onerror = function(){ imgLoading.textContent = 'No se pudo cargar la imagen.'; };
+
+    renderGroups();
+
+    setTimeout(function(){ speakCurrentRound(btnListen); }, 550);
+  }
+
+  btnCheck.addEventListener('click', function(){
+    if(btnCheck.disabled) return;
+    roundAttempts++;
+    totalAttempts++;
+
+    const round = ROUNDS[currentRoundIndex];
+    const guess = slotsState.map((arr, wIdx) => arr.map(id => pools[wIdx].find(t => t.id === id).letter).join(''));
+    const isCorrect = guess.every((g, i) => g === round.words[i]);
+
+    if(isCorrect){
+      wordGroupsEl.classList.add('correct');
+      if(roundAttempts === 1){
+        perfectCount++;
+        scoreValue.textContent = perfectCount;
+      }
+      showFeedback('correct', roundAttempts === 1 ? '¡Perfecto! Lo lograste al primer intento.' : '¡Correcto! Bien hecho.');
+      speakCurrentRound();
+      btnCheck.style.display = 'none';
+      btnNext.textContent = (currentRoundIndex + 1 >= ROUNDS.length) ? 'VER RESULTADOS' : 'SIGUIENTE';
+      btnNext.style.display = 'inline-flex';
+    } else {
+      wordGroupsEl.classList.add('incorrect');
+      showFeedback('wrong', 'Todavía no. Las letras se mezclarán de nuevo…');
+      btnCheck.disabled = true;
+      setTimeout(function(){
+        pools = round.words.map(w => buildScrambled(w));
+        slotsState = round.words.map(w => new Array(w.length).fill(null));
+        feedbackToast.className = 'feedback-toast';
+        feedbackToast.innerHTML = '';
+        renderGroups();
+        updateCheckButtonState();
+      }, 1100);
+    }
+  });
+
+  btnNext.addEventListener('click', function(){
+    if(currentRoundIndex + 1 >= ROUNDS.length){
+      endGame();
+    } else {
+      startRound(currentRoundIndex + 1);
+    }
+  });
+
+  /* ---------------- Start / End game ---------------- */
+  function startGame(){
+    perfectCount = 0;
+    totalAttempts = 0;
+    scoreValue.textContent = 0;
+    startRound(0);
+  }
+
+  function computeLevel(perfect){
+    if(perfect === ROUNDS.length) return '🏆 Deletreo Perfecto';
+    if(perfect >= 3) return '⭐ Muy Bien';
+    if(perfect >= 1) return '🎯 Buen Intento';
+    return '🌱 Sigue Practicando';
+  }
+
+  function endGame(){
+    screens.activity.classList.remove('active');
+    screens.final.classList.add('active');
+    document.getElementById('final-perfect').textContent = perfectCount + '/' + ROUNDS.length;
+    document.getElementById('final-attempts').textContent = totalAttempts;
+    document.getElementById('level-badge').textContent = computeLevel(perfectCount);
+  }
+
+  btnStart.addEventListener('click', function(){
+    screens.welcome.classList.remove('active');
+    screens.activity.classList.add('active');
+    startGame();
+  });
+
+  btnRetry.addEventListener('click', function(){
+    screens.final.classList.remove('active');
+    screens.activity.classList.add('active');
+    startGame();
+  });
+
+})();
+</script>
+
+</body>
+</html>
